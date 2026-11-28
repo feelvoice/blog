@@ -1,0 +1,18 @@
+title: FeelVoice Blog
+description: FeelVoice 的个人博客。
+lang: zh-Hans
+timezone: Asia/Shanghai
+markdown: kramdown
+permalink: /posts/:year/:month/:day/:title/
+plugins:
+  - jekyll-feed
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

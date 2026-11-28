@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<section class="journal" aria-labelledby="journal-title">
+  <h1 id="journal-title" class="page-title">Blog</h1>
+  {% if site.posts.size > 0 %}
+  <ol class="post-list">
+    {% for post in site.posts %}
+    <li>
+      <article>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+        {% assign summary = post.description | default: post.excerpt | strip_html | normalize_whitespace %}
+        {% if summary != empty %}<p>{{ summary | truncate: 140 | escape }}</p>{% endif %}
+      </article>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="empty-state">还没有发布文章。</p>
+  {% endif %}
+</section>
